@@ -133,12 +133,12 @@ simulate.formula_lhs <- function(object, nsim=1, seed=NULL, ...){
 # Obtain a list of names of packages implementing S3 methods for the
 # given generic, named by the class being implemented.
 .list_formula_lhs_methods <- function(generic) {
-  m <- methods(generic) |> attr("info")
+  m <- utils::methods(generic) |> attr("info")
   m$name <- rownames(m)
   prefix <- paste0(generic, ".formula_lhs_")
   m <- m |> subset(startsWith(name, prefix)) |>
     transform(class = substr(name, nchar(prefix) + 1L, 1e4))
-  lapply(m$name, getAnywhere) |>
+  lapply(m$name, utils::getAnywhere) |>
     lapply(`[[`, "where") |>
     lapply(gsub, pattern = ".*[ :]", replacement = "") |>
     lapply(unique) |>
